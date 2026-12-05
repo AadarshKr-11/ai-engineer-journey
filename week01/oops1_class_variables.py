@@ -47,5 +47,6 @@ print(price_list.currency)
 print(new_price_list.currency)
 print(PriceList.currency)
 
+# To check what is inside each object
 print(price_list.__dict__)
 print(new_price_list.__dict__)
