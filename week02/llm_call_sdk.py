@@ -10,7 +10,7 @@ logging.basicConfig(
 )
 
 load_dotenv()
-client = OpenAI(api_key="wrong-key")
+client = OpenAI()
 
 model = "gpt-6-luna"
 messages = [
@@ -25,7 +25,7 @@ try:
         model=model,
         messages=messages,
         max_completion_tokens=200,
-        reasoning_effort= "none"
+        reasoning_effort= "low"
     )
     print(response.choices[0].message.content)
     print(response.usage)
