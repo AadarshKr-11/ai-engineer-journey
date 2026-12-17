@@ -1,7 +1,7 @@
 # 1. *args: any number of positional arguments. Write total_price(*prices) that 
 # returns the sum of however many prices are passed in:
 
-def total_price(*prices):
+def total_price(*prices) -> float:
     print(type(prices))
     return sum(prices)
 
@@ -11,7 +11,7 @@ print(total_price(10, 20))
 # 2. **kwargs: any number of keyword arguments. Write build_body(model, messages, **settings) that 
 # returns a dictionary with model, messages, and every extra setting merged in. Then call it:
 
-def build_body(model, messages, **settings):
+def build_body(model: str, messages: list[dict], **settings) -> dict:
     return {
         "model": model,
         "messages": messages,
@@ -23,7 +23,7 @@ print(body)
 
 # 3. Unpacking into a function call.
 
-def describe_drug(name, country, price):
+def describe_drug(name: str, country: str, price: str) -> None:
     print(f"{name} in {country} costs {price}")
 
 row = ("Xelora", "Germany", 1527.1)

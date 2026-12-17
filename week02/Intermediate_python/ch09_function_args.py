@@ -8,7 +8,7 @@
 # Then try describe_drug(name="Xelora", "Germany", 1527.1) and read the error. Rule to discover: 
 # positional arguments must come before keyword ones.
 
-def describe_drug(name, country, price):
+def describe_drug(name:str, country:str, price:float) -> None:
     print(f"{name} in {country} costs {price}")
 
 describe_drug("Xelora", "Germany", 1527.1)
@@ -19,7 +19,7 @@ describe_drug("Xelora", country = "Italy", price = 1429.7)
 # 2. Default values. Write apply_discount(price, discount_pct=10) that returns the discounted price. 
 # Call it with and without the discount: apply_discount(100) → 90.0, apply_discount(100, 25) → 75.0.
 
-def apply_discount(price, discount_pct = 10):
+def apply_discount(price: float, discount_pct: float = 10) -> float:
     return price * (1-(discount_pct/100))
 
 print(apply_discount(100))
@@ -27,7 +27,7 @@ print(apply_discount(100,25))
 
 # 3. Keyword-only arguments. Change exercise 2 so discount_pct must be given by name:
 
-def apply_discount(price, *, discount_pct = 10):
+def apply_discount(price:float, *, discount_pct:float = 10) -> float:
     return price * (1-(discount_pct/100))
 
 print(apply_discount(100))
@@ -37,13 +37,13 @@ print(apply_discount(100,discount_pct=25))
 # 4. Mutable argument: the caller changes. Write add_history(messages, user_text) that 
 # appends {"role": "user", "content": user_text} to messages and returns nothing.
 
-def add_history(messages, user_text):
+def add_history(messages: list[dict], user_text: str) -> None:
     messages.append({
         "role": "user",
         "content": user_text
     })
 
-def add_history_safe(messages, user_text):
+def add_history_safe(messages: list[dict], user_text: str) -> list[dict]:
     history1 = messages + [{
         "role": "user",
         "content": user_text

@@ -41,7 +41,7 @@ messages = [
 ]
 
 @retry
-def call_api(messages: list[dict]) -> tuple[str,str,str,str]:
+def call_api(messages: list[dict]) -> tuple[str,str | None,dict,str]:
     url = "https://api.openai.com/v1/chat/completions"
     headers = {
         "Authorization": f"Bearer {openai_key}",
