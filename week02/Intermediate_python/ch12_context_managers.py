@@ -19,6 +19,6 @@ class Timer:
         print("exit")
 
 with Timer():
-    time.sleep(5)
+    time.sleep(1)
     1/0
     print("This line never runs")
